@@ -18,7 +18,7 @@ export interface Commande {
   lignes: LigneCommande[];
 }
 
-// Utilisé pour la création/modification (ce que le back-end attend en entrée)
+// Utilisé pour la création/modification 
 export interface CommandeInput {
   clientId: number;
   lignes: { produitId: number; quantite: number }[];

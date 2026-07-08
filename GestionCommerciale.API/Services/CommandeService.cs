@@ -104,7 +104,7 @@ public class CommandeService : ICommandeService
 
         commande.ClientId = dto.ClientId;
 
-        // On supprime les anciennes lignes et on reconstruit (plus simple pour ce mini projet)
+        // On supprime les anciennes lignes et on reconstruit 
         _context.LigneCommandes.RemoveRange(commande.LigneCommandes);
         commande.LigneCommandes.Clear();
 
@@ -159,7 +159,7 @@ public class CommandeService : ICommandeService
         if (commande.Statut == "Validée")
             return (false, "Cette commande est déjà validée.", null);
 
-        // Revérification du stock au moment de la validation (il a pu changer depuis la création)
+        // Revérification du stock au moment de la validation 
         foreach (var ligne in commande.LigneCommandes)
         {
             if (ligne.Quantite > ligne.Produit.Stock)

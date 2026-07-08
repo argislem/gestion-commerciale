@@ -23,7 +23,7 @@ public class ClientsController : ControllerBase
         return Ok(clients);
     }
 
-    // GET api/clients/5
+    // GET api/clients/id
     [HttpGet("{id}")]
     public async Task<ActionResult<ClientDto>> GetById(int id)
     {
@@ -43,7 +43,7 @@ public class ClientsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 
-    // PUT api/clients/5
+    // PUT api/clients/id
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, ClientDto dto)
     {
@@ -55,7 +55,7 @@ public class ClientsController : ControllerBase
         return NoContent();
     }
 
-    // DELETE api/clients/5
+    // DELETE api/clients/id
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {

@@ -1,0 +1,117 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  // Couleurs
+  --color-ink: #1B1F27;
+  --color-muted: #6B7280;
+  --color-bg: #F4F5F7;
+  --color-surface: #FFFFFF;
+  --color-border: #E4E6EB;
+  --color-sidebar: #171A21;
+  --color-sidebar-text: #A6ADBB;
+  --color-sidebar-text-active: #FFFFFF;
+
+  --color-primary: #3457D5;
+  --color-primary-hover: #2C46B0;
+  --color-success: #16A34A;
+  --color-success-bg: #E9F9EF;
+  --color-warning: #DC6803;
+  --color-warning-bg: #FEF3E0;
+  --color-danger: #DC2626;
+  --color-danger-bg: #FDECEC;
+  --color-neutral-bg: #EEF0F3;
+
+  // Typographie
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  // Rayons / ombres
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+// Classe utilitaire pour tous les chiffres (prix, quantités, totaux)
+.mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: white;
+
+  &:hover {
+    background: var(--color-primary-hover);
+  }
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--color-border);
+  color: var(--color-ink);
+
+  &:hover {
+    background: var(--color-neutral-bg);
+  }
+}
+
+.btn--danger-ghost {
+  background: transparent;
+  border: none;
+  color: var(--color-danger);
+
+  &:hover {
+    background: var(--color-danger-bg);
+  }
+}
+
+.btn--sm {
+  padding: 6px 10px;
+  font-size: 12px;
+}

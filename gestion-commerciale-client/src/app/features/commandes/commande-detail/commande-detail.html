@@ -1,0 +1,47 @@
+<div class="page-header">
+  <h1>Détail de la commande</h1>
+  <a routerLink="/commandes" class="btn btn--ghost">← Retour</a>
+</div>
+
+<div *ngIf="errorMessage()" class="state--error">{{ errorMessage() }}</div>
+
+<div class="card detail-card" *ngIf="commande() as c">
+  <div class="detail-summary">
+    <div class="detail-row"><span>N° commande</span><strong class="mono-num">{{ c.numeroCommande }}</strong></div>
+    <div class="detail-row"><span>Client</span><strong>{{ c.clientNom }}</strong></div>
+    <div class="detail-row"><span>Date</span><strong>{{ c.dateCommande | date: 'dd/MM/yyyy HH:mm' }}</strong></div>
+    <div class="detail-row">
+      <span>Statut</span>
+      <span class="badge" [ngClass]="statutClass(c.statut)">{{ c.statut }}</span>
+    </div>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Produit</th>
+        <th>Quantité</th>
+        <th>Prix unitaire</th>
+        <th>Total ligne</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ligne of c.lignes">
+        <td>{{ ligne.produitNom }}</td>
+        <td class="mono-num">{{ ligne.quantite }}</td>
+        <td class="mono-num">{{ ligne.prixUnitaire | number: '1.2-2' }} DT</td>
+        <td class="mono-num">{{ ligne.totalLigne | number: '1.2-2' }} DT</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="totals-summary">
+    <div><span>Total HT</span><strong class="mono-num">{{ c.totalHT | number: '1.2-2' }} DT</strong></div>
+    <div><span>Total TTC</span><strong class="mono-num">{{ c.totalTTC | number: '1.2-2' }} DT</strong></div>
+  </div>
+
+  <div class="form-actions">
+    <a *ngIf="c.statut === 'Brouillon'" [routerLink]="['/commandes', c.id, 'modifier']" class="btn btn--ghost">Modifier</a>
+    <button *ngIf="c.statut === 'Brouillon'" (click)="validateCommande()" class="btn btn--primary">Valider la commande</button>
+  </div>
+</div>

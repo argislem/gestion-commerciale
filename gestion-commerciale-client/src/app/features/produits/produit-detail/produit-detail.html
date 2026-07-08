@@ -1,0 +1,19 @@
+<div class="page-header">
+  <h1>Détail du produit</h1>
+  <a routerLink="/produits" class="btn btn--ghost">← Retour</a>
+</div>
+
+<div *ngIf="errorMessage()" class="state--error">{{ errorMessage() }}</div>
+
+<div class="card detail-card" *ngIf="produit() as p">
+  <div class="detail-row"><span>Référence</span><strong class="mono-num">{{ p.reference }}</strong></div>
+  <div class="detail-row"><span>Nom</span><strong>{{ p.nom }}</strong></div>
+  <div class="detail-row"><span>Description</span><strong>{{ p.description || '—' }}</strong></div>
+  <div class="detail-row"><span>Prix unitaire HT</span><strong class="mono-num">{{ p.prixHT | number: '1.2-2' }} DT</strong></div>
+  <div class="detail-row"><span>Stock disponible</span><strong>{{ p.stock }}</strong></div>
+  <div class="detail-row"><span>Créé le</span><strong>{{ p.dateCreation | date: 'dd/MM/yyyy' }}</strong></div>
+
+  <div class="form-actions">
+    <a [routerLink]="['/produits', p.id, 'modifier']" class="btn btn--primary">Modifier</a>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.detail-card { padding: 28px; max-width: 520px; }
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 14px;
+
+  span { color: var(--color-muted); }
+}
+
+.detail-row:last-of-type { border-bottom: none; }
+
+.form-actions { margin-top: 20px; display: flex; justify-content: flex-end; }
+
+.state--error { color: var(--color-danger); font-size: 13px; display: block; margin-bottom: 16px; }

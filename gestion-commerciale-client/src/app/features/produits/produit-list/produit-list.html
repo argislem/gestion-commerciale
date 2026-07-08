@@ -1,0 +1,44 @@
+<div class="page-header">
+  <div>
+    <h1>Produits</h1>
+    <p class="page-subtitle">{{ produits().length }} produit(s) au catalogue</p>
+  </div>
+  <a routerLink="/produits/nouveau" class="btn btn--primary">+ Nouveau produit</a>
+</div>
+
+<div class="card">
+  <div *ngIf="isLoading()" class="state state--loading">Chargement des produits...</div>
+  <div *ngIf="errorMessage() && !isLoading()" class="state state--error">{{ errorMessage() }}</div>
+
+  <table class="table" *ngIf="!isLoading() && !errorMessage()">
+    <thead>
+      <tr>
+        <th>Référence</th>
+        <th>Nom</th>
+        <th>Prix HT</th>
+        <th>Stock</th>
+        <th class="table__actions-col"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let produit of produits()">
+        <td class="mono-num">{{ produit.reference }}</td>
+        <td>
+          <a [routerLink]="['/produits', produit.id]" class="table__link">{{ produit.nom }}</a>
+        </td>
+        <td class="mono-num">{{ produit.prixHT | number: '1.2-2' }} DT</td>
+        <td>
+          <span class="badge" [ngClass]="stockClass(produit.stock)">{{ produit.stock }} en stock</span>
+        </td>
+        <td class="table__actions-col">
+          <a [routerLink]="['/produits', produit.id, 'modifier']" class="btn btn--ghost btn--sm">Modifier</a>
+          <button (click)="deleteProduit(produit.id)" class="btn btn--danger-ghost btn--sm">Supprimer</button>
+        </td>
+      </tr>
+
+      <tr *ngIf="produits().length === 0">
+        <td colspan="5" class="state state--empty">Aucun produit pour le moment.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

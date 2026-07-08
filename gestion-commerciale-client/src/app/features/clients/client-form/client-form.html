@@ -1,0 +1,53 @@
+<div class="page-header">
+  <h1>{{ isEditMode() ? 'Modifier le client' : 'Nouveau client' }}</h1>
+</div>
+
+<div class="card form-card">
+  <div *ngIf="errorMessage()" class="state--error">{{ errorMessage() }}</div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="field">
+      <label>Nom</label>
+      <input formControlName="nom" placeholder="Ex: Ben Ali" />
+      <small class="field__error" *ngIf="form.get('nom')?.touched && form.get('nom')?.invalid">
+        Le nom est obligatoire.
+      </small>
+    </div>
+
+    <div class="field">
+      <label>Prénom / Raison sociale</label>
+      <input formControlName="prenom" placeholder="Ex: Ahmed" />
+      <small class="field__error" *ngIf="form.get('prenom')?.touched && form.get('prenom')?.invalid">
+        Le prénom est obligatoire.
+      </small>
+    </div>
+
+    <div class="field">
+      <label>Email</label>
+      <input formControlName="email" placeholder="Ex: ahmed@test.com" />
+      <small class="field__error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+        Un email valide est requis.
+      </small>
+    </div>
+
+    <div class="field">
+      <label>Téléphone</label>
+      <input formControlName="telephone" placeholder="Ex: 20123456" />
+      <small class="field__error" *ngIf="form.get('telephone')?.touched && form.get('telephone')?.invalid">
+        Le téléphone est obligatoire.
+      </small>
+    </div>
+
+    <div class="field">
+      <label>Adresse</label>
+      <input formControlName="adresse" placeholder="Ex: Tunis" />
+    </div>
+
+    <div class="form-actions">
+      <a routerLink="/clients" class="btn btn--ghost">Annuler</a>
+      <button type="submit" class="btn btn--primary" [disabled]="isSaving()">
+        {{ isSaving() ? 'Enregistrement...' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+</div>

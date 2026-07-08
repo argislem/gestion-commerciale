@@ -1,0 +1,47 @@
+<div class="page-header">
+  <div>
+    <h1>Clients</h1>
+    <p class="page-subtitle">{{ clients().length }} client(s) enregistré(s)</p>
+  </div>
+  <a routerLink="/clients/nouveau" class="btn btn--primary">+ Nouveau client</a>
+</div>
+
+<div class="card">
+  <div *ngIf="isLoading()" class="state state--loading">Chargement des clients...</div>
+
+  <div *ngIf="errorMessage() && !isLoading()" class="state state--error">{{ errorMessage() }}</div>
+
+  <table class="table" *ngIf="!isLoading() && !errorMessage()">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Téléphone</th>
+        <th>Créé le</th>
+        <th class="table__actions-col"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let client of clients()">
+        <td>
+          <a [routerLink]="['/clients', client.id]" class="table__link">
+            {{ client.prenom }} {{ client.nom }}
+          </a>
+        </td>
+        <td>{{ client.email }}</td>
+        <td class="mono-num">{{ client.telephone }}</td>
+        <td>{{ client.dateCreation | date: 'dd/MM/yyyy' }}</td>
+        <td class="table__actions-col">
+          <a [routerLink]="['/clients', client.id, 'modifier']" class="btn btn--ghost btn--sm">Modifier</a>
+          <button (click)="deleteClient(client.id)" class="btn btn--danger-ghost btn--sm">Supprimer</button>
+        </td>
+      </tr>
+
+      <tr *ngIf="clients().length === 0">
+        <td colspan="5" class="state state--empty">
+          Aucun client pour le moment. Cliquez sur "Nouveau client" pour commencer.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

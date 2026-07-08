@@ -1,0 +1,108 @@
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="brand">
+
+      <div class="brand-logo">
+        GC
+      </div>
+
+      <div class="brand-text">
+        <h2>Gestion</h2>
+        <span>Commerciale</span>
+      </div>
+
+    </div>
+
+
+    <div class="menu-title">
+      MENU PRINCIPAL
+    </div>
+
+
+    <nav class="menu">
+
+      <a
+        *ngFor="let item of navItems"
+        [routerLink]="item.path"
+        routerLinkActive="active">
+
+        <span class="icon">
+          ◈
+        </span>
+
+        {{item.label}}
+
+      </a>
+
+
+    </nav>
+
+
+  
+
+
+  </aside>
+
+
+
+  <!-- Main -->
+  <section class="main">
+
+
+    <!-- Header -->
+
+    <header class="header">
+
+
+        <div class="search">
+
+            🔍
+
+            <input 
+            placeholder="Rechercher..."
+            />
+
+        </div>
+
+
+        <div class="actions">
+
+            <button>
+                🔔
+            </button>
+
+
+            <div class="profile">
+
+                <div class="avatar">
+                    IS
+                </div>
+
+                <div>
+                    <b>Admin</b>
+                    <small>Manager</small>
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </header>
+
+
+
+    <div class="page">
+
+        <router-outlet></router-outlet>
+
+    </div>
+
+
+  </section>
+
+</div>

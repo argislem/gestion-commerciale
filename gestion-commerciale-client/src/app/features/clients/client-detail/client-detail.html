@@ -1,0 +1,18 @@
+<div class="page-header">
+  <h1>Détail du client</h1>
+  <a routerLink="/clients" class="btn btn--ghost">← Retour</a>
+</div>
+
+<div *ngIf="errorMessage()" class="state--error">{{ errorMessage() }}</div>
+
+<div class="card detail-card" *ngIf="client() as c">
+  <div class="detail-row"><span>Nom complet</span><strong>{{ c.prenom }} {{ c.nom }}</strong></div>
+  <div class="detail-row"><span>Email</span><strong>{{ c.email }}</strong></div>
+  <div class="detail-row"><span>Téléphone</span><strong class="mono-num">{{ c.telephone }}</strong></div>
+  <div class="detail-row"><span>Adresse</span><strong>{{ c.adresse || '—' }}</strong></div>
+  <div class="detail-row"><span>Client depuis</span><strong>{{ c.dateCreation | date: 'dd/MM/yyyy' }}</strong></div>
+
+  <div class="form-actions">
+    <a [routerLink]="['/clients', c.id, 'modifier']" class="btn btn--primary">Modifier</a>
+  </div>
+</div>

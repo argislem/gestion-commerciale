@@ -1,0 +1,46 @@
+.page-header { margin-bottom: 24px; }
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.form-card { padding: 28px; max-width: 520px; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+
+  label { font-size: 13px; font-weight: 600; color: var(--color-ink); }
+
+  input {
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 14px;
+
+    &:focus { outline: none; border-color: var(--color-primary); }
+  }
+}
+
+.field__error { color: var(--color-danger); font-size: 12px; }
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.state--error { color: var(--color-danger); margin-bottom: 16px; font-size: 13px; display: block; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}

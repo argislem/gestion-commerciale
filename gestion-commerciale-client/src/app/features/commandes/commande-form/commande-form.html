@@ -1,0 +1,71 @@
+<div class="page-header">
+  <h1>{{ isEditMode() ? 'Modifier la commande' : 'Nouvelle commande' }}</h1>
+</div>
+
+<div class="card form-card">
+  <div *ngIf="errorMessage()" class="state--error">{{ errorMessage() }}</div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="field">
+      <label>Client</label>
+      <select formControlName="clientId">
+        <option [value]="0" disabled>Sélectionner un client</option>
+        <option *ngFor="let client of clients()" [value]="client.id">
+          {{ client.prenom }} {{ client.nom }}
+        </option>
+      </select>
+      <small class="field__error" *ngIf="form.get('clientId')?.touched && form.get('clientId')?.invalid">
+        Le client est obligatoire.
+      </small>
+    </div>
+
+    <div class="lignes-section">
+      <div class="lignes-header">
+        <span>Produit</span>
+        <span>Quantité</span>
+        <span>Prix unitaire</span>
+        <span>Total ligne</span>
+        <span></span>
+      </div>
+
+      <div formArrayName="lignes">
+        <div class="ligne-row" *ngFor="let ligneGroup of lignes.controls; let i = index" [formGroupName]="i">
+          <select formControlName="produitId">
+            <option [value]="0" disabled>Choisir un produit</option>
+            <option *ngFor="let produit of produits()" [value]="produit.id">
+              {{ produit.nom }} ({{ produit.stock }} en stock)
+            </option>
+          </select>
+
+          <input type="number" min="1" formControlName="quantite" />
+
+          <span class="mono-num readonly-value">
+            {{ (produitById(ligneGroup.value.produitId)?.prixHT ?? 0) | number: '1.2-2' }} DT
+          </span>
+
+          <span class="mono-num readonly-value">
+            {{ ligneTotal(i) | number: '1.2-2' }} DT
+          </span>
+
+          <button type="button" class="btn btn--danger-ghost btn--sm" (click)="removeLigne(i)" [disabled]="lignes.length === 1">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn--ghost btn--sm" (click)="addLigne()">+ Ajouter un produit</button>
+    </div>
+
+    <div class="totals-summary">
+      <div><span>Total HT</span><strong class="mono-num">{{ totalHT() | number: '1.2-2' }} DT</strong></div>
+      <div><span>Total TTC (TVA 19%)</span><strong class="mono-num">{{ totalTTC() | number: '1.2-2' }} DT</strong></div>
+    </div>
+
+    <div class="form-actions">
+      <a routerLink="/commandes" class="btn btn--ghost">Annuler</a>
+      <button type="submit" class="btn btn--primary" [disabled]="isSaving()">
+        {{ isSaving() ? 'Enregistrement...' : 'Enregistrer la commande' }}
+      </button>
+    </div>
+  </form>
+</div>
